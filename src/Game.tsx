@@ -1,5 +1,8 @@
+import JSConfetti from 'js-confetti'
 import { useState } from 'react'
 import Board from './Board'
+
+const jsConfetti = new JSConfetti()
 
 export default function Game() {
 	const NUMBERS = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8]
@@ -18,13 +21,34 @@ export default function Game() {
 		setNumbers(shuffledNumbers(NUMBERS))
 	}
 
+	function handleWin() {
+		jsConfetti.addConfetti({
+			confettiNumber: 130,
+			emojis: ['✨'],
+			emojiSize: 60
+		})
+	}
+
+	function handleRestart() {
+		setNumbers(shuffledNumbers(NUMBERS))
+	}
+
 	return (
 		<>
 			<h1 className="title">Memory Game!</h1>
 			{!numbers ? (
-				<button onClick={handleStart}>Start game</button>
+				<button
+					className="start-button"
+					onClick={handleStart}
+				>
+					Start
+				</button>
 			) : (
-				<Board numbers={numbers} />
+				<Board
+					numbers={numbers}
+					onWin={handleWin}
+					onRestart={handleRestart}
+				/>
 			)}
 		</>
 	)

@@ -1,18 +1,23 @@
 type SquareType = {
 	value: number
 	isOpen?: boolean
+	isCompleted?: boolean
 	onOpen: () => void
 }
 
-export default function Square({ value, isOpen, onOpen }: SquareType) {
+export default function Square({
+	value,
+	isOpen,
+	isCompleted,
+	onOpen
+}: SquareType) {
 	return (
 		<>
 			<div
-				className="square"
+				className={`square ${isCompleted ? 'completed' : ''}`}
 				onClick={onOpen}
 			>
-				{value}
-				{/* {isOpen ? value : ''} */}
+				{isOpen || isCompleted ? value : ''}
 			</div>
 		</>
 	)
