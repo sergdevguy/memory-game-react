@@ -2,13 +2,13 @@ import JSConfetti from 'js-confetti'
 import { useState } from 'react'
 import Board from './Board'
 
+const ICONS = ['🍎', '🍌', '🍒', '🍇', '🍉', '🍑', '🍋', '🥭']
 const jsConfetti = new JSConfetti()
 
 export default function Game() {
-	const NUMBERS = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8]
-	const [numbers, setNumbers] = useState<number[] | null>(null)
+	const [icons, setIcons] = useState<string[] | null>(null)
 
-	function shuffledNumbers(array: number[]): number[] {
+	function shuffledIcons(array: string[]): string[] {
 		const newArray = [...array]
 		for (let i = newArray.length - 1; i > 0; i--) {
 			const j = Math.floor(Math.random() * (i + 1))
@@ -17,8 +17,9 @@ export default function Game() {
 		return newArray
 	}
 
-	function handleStart() {
-		setNumbers(shuffledNumbers(NUMBERS))
+	function handleNewGame() {
+		const icons = [...ICONS, ...ICONS]
+		setIcons(shuffledIcons(icons))
 	}
 
 	function handleWin() {
@@ -29,25 +30,21 @@ export default function Game() {
 		})
 	}
 
-	function handleRestart() {
-		setNumbers(shuffledNumbers(NUMBERS))
-	}
-
 	return (
 		<>
-			<h1 className="title">Memory Game!</h1>
-			{!numbers ? (
+			{!icons && <h1 className="title">Memory Game!</h1>}
+			{!icons ? (
 				<button
 					className="start-button"
-					onClick={handleStart}
+					onClick={handleNewGame}
 				>
 					Start
 				</button>
 			) : (
 				<Board
-					numbers={numbers}
+					icons={icons}
 					onWin={handleWin}
-					onRestart={handleRestart}
+					onRestart={handleNewGame}
 				/>
 			)}
 		</>

@@ -2,18 +2,18 @@ import { useEffect, useState } from 'react'
 import Square from './Square'
 
 type BoardType = {
-	numbers: number[]
+	icons: string[]
 	onWin: () => void
 	onRestart: () => void
 }
 
-export default function Board({ numbers, onWin, onRestart }: BoardType) {
+export default function Board({ icons, onWin, onRestart }: BoardType) {
 	const [count, setCount] = useState(0)
-	const [opened, setOpened] = useState<number[]>([])
-	const [completed, setCompleted] = useState<number[]>([])
+	const [opened, setOpened] = useState<string[]>([])
+	const [completed, setCompleted] = useState<string[]>([])
 
 	useEffect(() => {
-		if (completed.length === numbers.length / 2) {
+		if (completed.length === icons.length / 2) {
 			onWin()
 		}
 	}, [completed])
@@ -25,8 +25,8 @@ export default function Board({ numbers, onWin, onRestart }: BoardType) {
 		onRestart()
 	}
 
-	function handleOpen(value: number) {
-		if (completed.includes(numbers[value])) {
+	function handleOpen(value: string) {
+		if (completed.includes(icons[value])) {
 			return
 		}
 
@@ -43,8 +43,8 @@ export default function Board({ numbers, onWin, onRestart }: BoardType) {
 				return [value]
 			}
 
-			if (numbers[next[0]] === numbers[next[1]]) {
-				setCompleted([...completed, numbers[next[0]]])
+			if (icons[next[0]] === icons[next[1]]) {
+				setCompleted([...completed, icons[next[0]]])
 
 				return []
 			}
@@ -53,7 +53,7 @@ export default function Board({ numbers, onWin, onRestart }: BoardType) {
 		})
 	}
 
-	const board = Array(4)
+	const rows = Array(4)
 		.fill(null)
 		.map((_, rowIndex) => {
 			return (
@@ -65,7 +65,7 @@ export default function Board({ numbers, onWin, onRestart }: BoardType) {
 						.fill(null)
 						.map((_, colIndex) => {
 							const flatIndex = rowIndex * 4 + colIndex
-							const cellValue = numbers[flatIndex]
+							const cellValue = icons[flatIndex]
 
 							return (
 								<Square
@@ -84,8 +84,8 @@ export default function Board({ numbers, onWin, onRestart }: BoardType) {
 	return (
 		<>
 			<div className="moves-count">Moves: {count}</div>
-			{board}
-			{completed.length === numbers.length / 2 ? (
+			<div className="board">{rows}</div>
+			{completed.length === icons.length / 2 ? (
 				<button
 					className="restart-button"
 					onClick={handlerRestart}

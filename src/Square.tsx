@@ -1,5 +1,5 @@
 type SquareType = {
-	value: number
+	value: string
 	isOpen?: boolean
 	isCompleted?: boolean
 	onOpen: () => void

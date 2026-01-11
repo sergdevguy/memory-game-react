@@ -1,3 +1,3 @@
 # Memory game
 
-Just React fun
+![Скриншот приложения](./public/screenshot_memory_game.png)
