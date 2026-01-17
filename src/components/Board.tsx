@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react'
+import type { BoardType } from '../types'
+import { Button } from './Button'
 import Square from './Square'
-
-type BoardType = {
-	icons: string[]
-	onWin: () => void
-	onRestart: () => void
-}
 
 export default function Board({ icons, onWin, onRestart }: BoardType) {
 	const [count, setCount] = useState(0)
@@ -68,7 +64,6 @@ export default function Board({ icons, onWin, onRestart }: BoardType) {
 							const cellValue = icons[flatIndex]
 
 							return (
-								// <p>l</p>
 								<Square
 									key={flatIndex}
 									icon={icons[flatIndex]}
@@ -87,12 +82,10 @@ export default function Board({ icons, onWin, onRestart }: BoardType) {
 			<div className="moves-count">Moves: {count}</div>
 			<div className="board">{rows}</div>
 			{completed.length === icons.length / 2 ? (
-				<button
-					className="restart-button"
+				<Button
+					label="Restart"
 					onClick={handlerRestart}
-				>
-					Restart
-				</button>
+				/>
 			) : (
 				''
 			)}

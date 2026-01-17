@@ -1,9 +1,5 @@
-type SquareType = {
-	icon: React.ComponentType
-	isOpen?: boolean
-	isCompleted?: boolean
-	onOpen: () => void
-}
+import type { SquareType } from '../types'
+import './Square.scss'
 
 export default function Square({
 	icon: Icon,

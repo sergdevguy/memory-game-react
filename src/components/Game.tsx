@@ -1,15 +1,16 @@
 import JSConfetti from 'js-confetti'
 import { useState } from 'react'
+import { CircleInCircle } from '../icons/CircleInCircle'
+import { CrossDots } from '../icons/CrossDots'
+import { Diamond } from '../icons/Diamond'
+import { Grid } from '../icons/Grid'
+import { InvertedTriangle } from '../icons/InvertedTriangle'
+import { Plus } from '../icons/Plus'
+import { SolidDot } from '../icons/SolidDot'
+import { SquareInSquare } from '../icons/SquareInSquare'
 import Board from './Board'
+import { Button } from './Button'
 import { Icon } from './Icon'
-import { CircleInCircle } from './icons/CircleInCircle'
-import { CrossDots } from './icons/CrossDots'
-import { Diamond } from './icons/Diamond'
-import { Grid } from './icons/Grid'
-import { InvertedTriangle } from './icons/InvertedTriangle'
-import { Plus } from './icons/Plus'
-import { SolidDot } from './icons/SolidDot'
-import { SquareInSquare } from './icons/SquareInSquare'
 
 const ICONS = [
 	CircleInCircle,
@@ -54,12 +55,10 @@ export default function Game() {
 				<>
 					<Icon />
 					<h1 className="title">Memory Game!</h1>
-					<button
-						className="start-button"
+					<Button
+						label="Start"
 						onClick={handleNewGame}
-					>
-						Start
-					</button>
+					/>
 				</>
 			) : (
 				<Board
