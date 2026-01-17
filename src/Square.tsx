@@ -1,12 +1,12 @@
 type SquareType = {
-	value: string
+	icon: React.ComponentType
 	isOpen?: boolean
 	isCompleted?: boolean
 	onOpen: () => void
 }
 
 export default function Square({
-	value,
+	icon: Icon,
 	isOpen,
 	isCompleted,
 	onOpen
@@ -17,7 +17,14 @@ export default function Square({
 				className={`square ${isCompleted ? 'completed' : ''}`}
 				onClick={onOpen}
 			>
-				{isOpen || isCompleted ? value : ''}
+				{isOpen || isCompleted ? (
+					<div className="square__card">
+						<div className="square__card-filter"></div>
+						<Icon />
+					</div>
+				) : (
+					''
+				)}
 			</div>
 		</>
 	)

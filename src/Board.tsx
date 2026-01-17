@@ -68,9 +68,10 @@ export default function Board({ icons, onWin, onRestart }: BoardType) {
 							const cellValue = icons[flatIndex]
 
 							return (
+								// <p>l</p>
 								<Square
 									key={flatIndex}
-									value={cellValue}
+									icon={icons[flatIndex]}
 									isOpen={flatIndex === opened[0] || flatIndex === opened[1]}
 									isCompleted={completed.includes(cellValue)}
 									onOpen={() => handleOpen(flatIndex)}
