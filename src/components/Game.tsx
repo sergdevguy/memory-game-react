@@ -15,8 +15,8 @@ export default function Game() {
 	const [movesCount, setMovesCount] = useState(0)
 
 	function handleNewGame() {
-		const icons = [...GAME_ICONS, ...GAME_ICONS]
-		setIcons(shuffleArray(icons))
+		const icons = shuffleArray([...GAME_ICONS, ...GAME_ICONS])
+		setIcons(icons)
 		setStatus('game')
 		setMovesCount(0)
 	}
@@ -52,7 +52,7 @@ export default function Game() {
 				<Board
 					icons={icons}
 					onWin={handleWin}
-					onMove={handleMakeMove}
+					onOpen={handleMakeMove}
 				/>
 				{status === 'win' && (
 					<Button

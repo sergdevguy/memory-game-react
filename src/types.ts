@@ -4,7 +4,7 @@ export type SquareType = {
 	icon: Icon
 	isOpen?: boolean
 	isCompleted?: boolean
-	onOpen: () => void
+	onOpen: (id: string) => void
 }
 
 export type ButtonProps = {
@@ -15,8 +15,7 @@ export type ButtonProps = {
 export type BoardType = {
 	icons: Icon[]
 	onWin: () => void
-	onRestart: () => void
-	onMove: () => void
+	onOpen: () => void
 }
 
 export type Icon = {

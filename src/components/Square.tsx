@@ -9,8 +9,10 @@ export default function Square({
 }: SquareType) {
 	return (
 		<div
-			className={`square ${isCompleted ? 'completed' : ''}`}
-			onClick={onOpen}
+			className={`square ${isCompleted ? 'completed' : ''} ${
+				isOpen ? 'opened' : ''
+			}`}
+			onClick={() => onOpen(icon.id)}
 		>
 			{(isOpen || isCompleted) && (
 				<div className="square__card">

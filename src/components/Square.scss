@@ -1,6 +1,6 @@
 .square {
-	width: 80px;
-	height: 80px;
+	width: 60px;
+	height: 60px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -31,15 +31,20 @@
 		}
 	}
 
+	&.opened {
+		transform: scale(0.98);
+		box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
+	}
+
 	&.completed {
 		transform: scale(0.98);
 		background: #e5e4e4;
 		box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
 	}
 
-	&:hover:not(.completed) {
+	&:hover:not(.completed):not(.opened) {
 		transform: scale(0.98);
-		box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.1);
+		box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
 	}
 }
 
