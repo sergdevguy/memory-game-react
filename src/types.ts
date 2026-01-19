@@ -1,5 +1,7 @@
+import type { JSX } from 'react'
+
 export type SquareType = {
-	icon: React.ComponentType
+	icon: Icon
 	isOpen?: boolean
 	isCompleted?: boolean
 	onOpen: () => void
@@ -11,7 +13,13 @@ export type ButtonProps = {
 }
 
 export type BoardType = {
-	icons: string[]
+	icons: Icon[]
 	onWin: () => void
 	onRestart: () => void
+	onMove: () => void
+}
+
+export type Icon = {
+	id: string
+	component: () => JSX.Element
 }

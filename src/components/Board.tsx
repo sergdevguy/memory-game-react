@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
-import type { BoardType } from '../types'
-import { Button } from './Button'
+import type { BoardType, Icon } from '../types'
+import './Board.scss'
 import Square from './Square'
 
-export default function Board({ icons, onWin, onRestart }: BoardType) {
-	const [count, setCount] = useState(0)
-	const [opened, setOpened] = useState<string[]>([])
-	const [completed, setCompleted] = useState<string[]>([])
+export default function Board({ icons, onWin, onMove }: BoardType) {
+	const [opened, setOpened] = useState<Icon[]>([])
+	const [completed, setCompleted] = useState<Icon[]>([])
 
 	useEffect(() => {
 		if (completed.length === icons.length / 2) {
@@ -14,12 +13,10 @@ export default function Board({ icons, onWin, onRestart }: BoardType) {
 		}
 	}, [completed])
 
-	function handlerRestart() {
-		setCount(0)
+	useEffect(() => {
 		setOpened([])
 		setCompleted([])
-		onRestart()
-	}
+	}, [icons])
 
 	function handleOpen(value: string) {
 		if (completed.includes(icons[value])) {
@@ -30,7 +27,7 @@ export default function Board({ icons, onWin, onRestart }: BoardType) {
 			return
 		}
 
-		setCount(count + 1)
+		onMove()
 
 		setOpened(prev => {
 			const next = [...prev, value]
@@ -61,14 +58,14 @@ export default function Board({ icons, onWin, onRestart }: BoardType) {
 						.fill(null)
 						.map((_, colIndex) => {
 							const flatIndex = rowIndex * 4 + colIndex
-							const cellValue = icons[flatIndex]
+							const openedCard = icons[flatIndex]
 
 							return (
 								<Square
 									key={flatIndex}
 									icon={icons[flatIndex]}
 									isOpen={flatIndex === opened[0] || flatIndex === opened[1]}
-									isCompleted={completed.includes(cellValue)}
+									isCompleted={completed.includes(openedCard)}
 									onOpen={() => handleOpen(flatIndex)}
 								/>
 							)
@@ -77,18 +74,5 @@ export default function Board({ icons, onWin, onRestart }: BoardType) {
 			)
 		})
 
-	return (
-		<>
-			<div className="moves-count">Moves: {count}</div>
-			<div className="board">{rows}</div>
-			{completed.length === icons.length / 2 ? (
-				<Button
-					label="Restart"
-					onClick={handlerRestart}
-				/>
-			) : (
-				''
-			)}
-		</>
-	)
+	return <div className="board">{rows}</div>
 }

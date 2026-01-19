@@ -2,12 +2,14 @@
 	padding: 10px 20px;
 	font-size: 18px;
 	border-radius: 8px;
-	border: 1px solid #37393d;
+	border: none;
 	background: #d5d5d5;
 	box-shadow: 3px 5px 4px rgba(0, 0, 0, 0.1);
 	transition: all 0.1s linear;
+	font-weight: 400;
 
 	&:hover {
+		background: #e5e4e4;
 		transform: scale(0.98);
 		box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.1);
 	}

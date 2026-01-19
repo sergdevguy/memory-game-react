@@ -1,47 +1,29 @@
 import JSConfetti from 'js-confetti'
 import { useState } from 'react'
-import { CircleInCircle } from '../icons/CircleInCircle'
-import { CrossDots } from '../icons/CrossDots'
-import { Diamond } from '../icons/Diamond'
-import { Grid } from '../icons/Grid'
-import { InvertedTriangle } from '../icons/InvertedTriangle'
-import { Plus } from '../icons/Plus'
-import { SolidDot } from '../icons/SolidDot'
-import { SquareInSquare } from '../icons/SquareInSquare'
+import { GAME_ICONS } from '../gameIcons'
+import type { Icon } from '../types'
+import { shuffleArray } from '../utils'
 import Board from './Board'
 import { Button } from './Button'
-import { Icon } from './Icon'
+import './Game.scss'
 
-const ICONS = [
-	CircleInCircle,
-	CrossDots,
-	Diamond,
-	Grid,
-	InvertedTriangle,
-	Plus,
-	SolidDot,
-	SquareInSquare
-]
 const jsConfetti = new JSConfetti()
 
 export default function Game() {
-	const [icons, setIcons] = useState<string[] | null>(null)
-
-	function shuffledIcons(array: any[]): any[] {
-		const newArray = [...array]
-		for (let i = newArray.length - 1; i > 0; i--) {
-			const j = Math.floor(Math.random() * (i + 1))
-			;[newArray[i], newArray[j]] = [newArray[j], newArray[i]]
-		}
-		return newArray
-	}
+	const [icons, setIcons] = useState<Icon[]>([])
+	const [status, setStatus] = useState('menu')
+	const [movesCount, setMovesCount] = useState(0)
 
 	function handleNewGame() {
-		const icons = [...ICONS, ...ICONS]
-		setIcons(shuffledIcons(icons))
+		const icons = [...GAME_ICONS, ...GAME_ICONS]
+		setIcons(shuffleArray(icons))
+		setStatus('game')
+		setMovesCount(0)
 	}
 
 	function handleWin() {
+		setStatus('win')
+
 		jsConfetti.addConfetti({
 			confettiNumber: 130,
 			emojis: ['✨'],
@@ -49,24 +31,36 @@ export default function Game() {
 		})
 	}
 
-	return (
-		<>
-			{!icons ? (
-				<>
-					<Icon />
-					<h1 className="title">Memory Game!</h1>
-					<Button
-						label="Start"
-						onClick={handleNewGame}
-					/>
-				</>
-			) : (
+	function handleMakeMove() {
+		setMovesCount(movesCount + 1)
+	}
+
+	if (status === 'menu') {
+		return (
+			<>
+				<h1 className="title">Memory Game!</h1>
+				<Button
+					label="Start"
+					onClick={handleNewGame}
+				/>
+			</>
+		)
+	} else {
+		return (
+			<>
+				<div className="moves-count">Moves: {movesCount}</div>
 				<Board
 					icons={icons}
 					onWin={handleWin}
-					onRestart={handleNewGame}
+					onMove={handleMakeMove}
 				/>
-			)}
-		</>
-	)
+				{status === 'win' && (
+					<Button
+						label="Restart"
+						onClick={handleNewGame}
+					/>
+				)}
+			</>
+		)
+	}
 }
