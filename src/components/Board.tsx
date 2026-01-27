@@ -12,11 +12,11 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 		if (completed.length === icons.length) {
 			onWin()
 		}
-	}, [completed]) // 1) React Hook useEffect has missing dependencies: 'icons.length' and 'onWin'
+	}, [completed])
 
 	// if get new icons reset state
 	useEffect(() => {
-		setOpened([]) // 2) Error: Calling setState synchronously within an effect can trigger cascading renders
+		setOpened([])
 		setCompleted([])
 	}, [icons])
 
@@ -28,12 +28,12 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 
 		const isOpenedCompleted = icons[opened[0]].id === icons[opened[1]].id
 		if (isOpenedCompleted) {
-			setCompleted([...completed, ...opened]) // 3) Error: Calling setState synchronously within an effect can trigger cascading renders
+			setCompleted([...completed, ...opened])
 			setOpened([])
 		} else {
 			setTimeout(() => setOpened([]), 800)
 		}
-	}, [opened]) // 4) React Hook useEffect has missing dependencies: 'completed' and 'icons'.
+	}, [opened])
 
 	function handleOpen(value: number) {
 		if (

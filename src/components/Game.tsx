@@ -22,13 +22,17 @@ export default function Game() {
 	}
 
 	function handleWin() {
-		setStatus('win')
+		setTimeout(() => {
+			jsConfetti.addConfetti({
+				confettiNumber: 130,
+				emojis: ['🤍'],
+				emojiSize: 40
+			})
 
-		jsConfetti.addConfetti({
-			confettiNumber: 130,
-			emojis: ['✨'],
-			emojiSize: 60
-		})
+			setTimeout(() => {
+				setStatus('win')
+			}, 300)
+		}, 600)
 	}
 
 	function handleMakeMove() {
@@ -55,10 +59,12 @@ export default function Game() {
 					onOpen={handleMakeMove}
 				/>
 				{status === 'win' && (
-					<Button
-						label="Restart"
-						onClick={handleNewGame}
-					/>
+					<div className="restart-button">
+						<Button
+							label="Restart"
+							onClick={handleNewGame}
+						/>
+					</div>
 				)}
 			</>
 		)
