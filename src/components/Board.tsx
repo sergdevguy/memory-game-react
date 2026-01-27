@@ -1,13 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { BoardType } from '../types'
 import './Board.scss'
 import Square from './Square'
-import soundOpenMp3 from '/public/sounds/open.mp3'
-import soundPairWav from '/public/sounds/pair.wav'
+import openSoundWav from '/sounds/open.wav'
+import pairSoundWav from '/sounds/pair.wav'
 
 export default function Board({ icons, onWin, onOpen }: BoardType) {
 	const [opened, setOpened] = useState<number[]>([])
 	const [completed, setCompleted] = useState<number[]>([])
+	const openSoundRef = useRef<HTMLAudioElement | null>(null)
+	const pairSoundRef = useRef<HTMLAudioElement | null>(null)
+
+	useEffect(() => {
+		const soundOpen = new Audio(openSoundWav)
+		soundOpen.volume = 0.7
+		soundOpen.preload = 'auto'
+		openSoundRef.current = soundOpen
+
+		const soundPair = new Audio(pairSoundWav)
+		soundPair.volume = 0.7
+		soundPair.preload = 'auto'
+		pairSoundRef.current = soundPair
+	}, [])
 
 	// check win
 	useEffect(() => {
@@ -30,9 +44,10 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 
 		const isOpenedCompleted = icons[opened[0]].id === icons[opened[1]].id
 		if (isOpenedCompleted) {
-			const soundPair = new Audio(soundPairWav)
-			soundPair.volume = 0.7
-			soundPair.play()
+			if (pairSoundRef.current) {
+				pairSoundRef.current.currentTime = 0
+				pairSoundRef.current.play()
+			}
 
 			setCompleted([...completed, ...opened])
 			setOpened([])
@@ -50,9 +65,11 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 			return
 		}
 
-		const soundOpen = new Audio(soundOpenMp3)
-		soundOpen.volume = 0.7
-		soundOpen.play()
+		if (openSoundRef.current) {
+			openSoundRef.current.currentTime = 0
+			openSoundRef.current.play()
+		}
+
 		onOpen()
 		setOpened([...opened, value])
 	}
