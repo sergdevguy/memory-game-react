@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import type { BoardType } from '../types'
 import './Board.scss'
 import Square from './Square'
+import soundOpenMp3 from '/public/sounds/open.mp3'
+import soundPairWav from '/public/sounds/pair.wav'
 
 export default function Board({ icons, onWin, onOpen }: BoardType) {
 	const [opened, setOpened] = useState<number[]>([])
@@ -28,6 +30,10 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 
 		const isOpenedCompleted = icons[opened[0]].id === icons[opened[1]].id
 		if (isOpenedCompleted) {
+			const soundPair = new Audio(soundPairWav)
+			soundPair.volume = 0.7
+			soundPair.play()
+
 			setCompleted([...completed, ...opened])
 			setOpened([])
 		} else {
@@ -44,6 +50,9 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 			return
 		}
 
+		const soundOpen = new Audio(soundOpenMp3)
+		soundOpen.volume = 0.7
+		soundOpen.play()
 		onOpen()
 		setOpened([...opened, value])
 	}
