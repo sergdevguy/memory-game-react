@@ -13,9 +13,11 @@ export default function Game() {
 	const [icons, setIcons] = useState<Icon[]>([])
 	const [status, setStatus] = useState('menu')
 	const [movesCount, setMovesCount] = useState(0)
+	const [level, setLevel] = useState(0)
 
 	function handleNewGame() {
 		const icons = shuffleArray([...GAME_ICONS, ...GAME_ICONS])
+		setLevel(level + 1)
 		setIcons(icons)
 		setStatus('game')
 		setMovesCount(0)
@@ -57,6 +59,7 @@ export default function Game() {
 					icons={icons}
 					onWin={handleWin}
 					onOpen={handleMakeMove}
+					key={level}
 				/>
 				{status === 'win' && (
 					<div className="restart-button">

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import type { BoardType } from '../types'
 import './Board.scss'
 import Square from './Square'
@@ -11,50 +11,19 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 	const openSoundRef = useRef<HTMLAudioElement | null>(null)
 	const pairSoundRef = useRef<HTMLAudioElement | null>(null)
 
-	useEffect(() => {
-		const soundOpen = new Audio(openSoundWav)
-		soundOpen.volume = 0.7
-		soundOpen.preload = 'auto'
-		openSoundRef.current = soundOpen
+	function createSound(sound: string, ref: RefObject<HTMLAudioElement | null>) {
+		const newSound = new Audio(sound)
+		newSound.volume = 0.7
+		newSound.preload = 'auto'
+		ref.current = newSound
+	}
 
-		const soundPair = new Audio(pairSoundWav)
-		soundPair.volume = 0.7
-		soundPair.preload = 'auto'
-		pairSoundRef.current = soundPair
-	}, [])
-
-	// check win
-	useEffect(() => {
-		if (completed.length === icons.length) {
-			onWin()
+	function playSound(sound: RefObject<HTMLAudioElement | null>) {
+		if (sound.current) {
+			sound.current.currentTime = 0
+			sound.current.play()
 		}
-	}, [completed])
-
-	// if get new icons reset state
-	useEffect(() => {
-		setOpened([])
-		setCompleted([])
-	}, [icons])
-
-	// reacting on open card
-	useEffect(() => {
-		if (opened.length !== 2) {
-			return
-		}
-
-		const isOpenedCompleted = icons[opened[0]].id === icons[opened[1]].id
-		if (isOpenedCompleted) {
-			if (pairSoundRef.current) {
-				pairSoundRef.current.currentTime = 0
-				pairSoundRef.current.play()
-			}
-
-			setCompleted([...completed, ...opened])
-			setOpened([])
-		} else {
-			setTimeout(() => setOpened([]), 800)
-		}
-	}, [opened])
+	}
 
 	function handleOpen(value: number) {
 		if (
@@ -65,14 +34,42 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 			return
 		}
 
-		if (openSoundRef.current) {
-			openSoundRef.current.currentTime = 0
-			openSoundRef.current.play()
-		}
+		playSound(openSoundRef)
 
 		onOpen()
-		setOpened([...opened, value])
+		const nextOpened = [...opened, value]
+		setOpened(nextOpened)
+
+		if (nextOpened.length !== 2) {
+			return
+		}
+
+		const isPair = icons[nextOpened[0]].id === icons[nextOpened[1]].id
+		if (isPair) {
+			playSound(pairSoundRef)
+
+			const nextCompleted = [...completed, ...nextOpened]
+			setCompleted(nextCompleted)
+			setOpened([])
+
+			if (nextCompleted.length === icons.length) {
+				onWin()
+			}
+		}
 	}
+
+	// init sounds
+	useEffect(() => {
+		createSound(openSoundWav, openSoundRef)
+		createSound(pairSoundWav, pairSoundRef)
+	}, [])
+
+	// close opened cards
+	useEffect(() => {
+		if (opened.length === 2) {
+			setTimeout(() => setOpened([]), 800)
+		}
+	}, [opened])
 
 	const cards = icons.map((icon, index) => {
 		return (
