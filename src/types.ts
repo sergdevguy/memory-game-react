@@ -1,6 +1,6 @@
 import type { JSX } from 'react'
 
-export type SquareType = {
+export type CardProps = {
 	icon: Icon
 	isOpen?: boolean
 	isCompleted?: boolean

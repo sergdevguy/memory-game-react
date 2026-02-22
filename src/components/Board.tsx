@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import type { BoardType } from '../types'
 import './Board.scss'
-import Square from './Square'
+import Card from './Card'
 import openSoundWav from '/sounds/open.wav'
 import pairSoundWav from '/sounds/pair.wav'
 
@@ -10,13 +10,6 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 	const [completed, setCompleted] = useState<number[]>([])
 	const openSoundRef = useRef<HTMLAudioElement | null>(null)
 	const pairSoundRef = useRef<HTMLAudioElement | null>(null)
-
-	function createSound(sound: string, ref: RefObject<HTMLAudioElement | null>) {
-		const newSound = new Audio(sound)
-		newSound.volume = 0.7
-		newSound.preload = 'auto'
-		ref.current = newSound
-	}
 
 	function playSound(sound: RefObject<HTMLAudioElement | null>) {
 		if (sound.current) {
@@ -60,8 +53,15 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 
 	// init sounds
 	useEffect(() => {
-		createSound(openSoundWav, openSoundRef)
-		createSound(pairSoundWav, pairSoundRef)
+		const open = new Audio(openSoundWav)
+		open.volume = 0.7
+		open.preload = 'auto'
+		openSoundRef.current = open
+
+		const pair = new Audio(pairSoundWav)
+		pair.volume = 0.7
+		pair.preload = 'auto'
+		pairSoundRef.current = pair
 	}, [])
 
 	// close opened cards
@@ -71,17 +71,19 @@ export default function Board({ icons, onWin, onOpen }: BoardType) {
 		}
 	}, [opened])
 
-	const cards = icons.map((icon, index) => {
-		return (
-			<Square
-				key={index}
-				icon={icon}
-				isOpen={opened.includes(index)}
-				isCompleted={completed.includes(index)}
-				onOpen={() => handleOpen(index)}
-			/>
-		)
-	})
-
-	return <div className="board">{cards}</div>
+	return (
+		<div className="board">
+			{icons.map((icon, index) => {
+				return (
+					<Card
+						key={index}
+						icon={icon}
+						isOpen={opened.includes(index)}
+						isCompleted={completed.includes(index)}
+						onOpen={() => handleOpen(index)}
+					/>
+				)
+			})}
+		</div>
+	)
 }

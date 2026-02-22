@@ -1,12 +1,7 @@
-import type { SquareType } from '../types'
-import './Square.scss'
+import type { CardProps } from '../types'
+import './Card.scss'
 
-export default function Square({
-	icon,
-	isOpen,
-	isCompleted,
-	onOpen
-}: SquareType) {
+export default function Card({ icon, isOpen, isCompleted, onOpen }: CardProps) {
 	return (
 		<div
 			className={`square ${isCompleted ? 'completed' : ''} ${
